@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "extractkit"
+version = "0.1.0"
+description = "Declarative structured-information extraction from text, powered by Groq"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Justin" }]
+keywords = ["nlp", "information-extraction", "structured-output", "groq", "llm", "json-mode", "ner"]
+dependencies = [
+    "requests>=2.31",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+extractkit = "extractkit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["extractkit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,9 @@
+{
+  "name": "Product",
+  "fields": [
+    { "name": "name", "type": "string", "description": "the product name" },
+    { "name": "price", "type": "number", "description": "price in USD" },
+    { "name": "category", "type": "string", "description": "product category", "required": false },
+    { "name": "in_stock", "type": "boolean", "description": "whether it is available", "required": false }
+  ]
+}
