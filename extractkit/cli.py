@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> None:
     schema = Schema.from_dict(json.loads(Path(args.schema).read_text(encoding="utf-8")))
     text = Path(args.file).read_text(encoding="utf-8") if args.file else sys.stdin.read()
     if not text.strip():
-        print("❌ No input text provided.", file=sys.stderr)
+        print("Error: no input text provided.", file=sys.stderr)
         sys.exit(1)
 
     extractor = Extractor(schema)
@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> None:
         print(to_csv(rows, schema), end="")
     else:
         print(to_json(rows))
-    print(f"✓ Extracted {len(rows)} record(s).", file=sys.stderr)
+    print(f"Extracted {len(rows)} record(s).", file=sys.stderr)
 
 
 if __name__ == "__main__":
